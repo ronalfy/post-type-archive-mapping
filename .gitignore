@@ -2,3 +2,7 @@
 node_modules
 vendor
 post-type-archive-mapping.zip
+
+build/
+
+dist/

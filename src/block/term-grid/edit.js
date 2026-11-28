@@ -45,6 +45,49 @@ function PTAM_Term_GridEdit( props ) {
 
 	const imageSizes = ptam_globals.image_sizes || {};
 
+	const displayTerms = useCallback( ( object = {} ) => {
+		const merged = { ...attributes, ...object };
+		const {
+			order,
+			orderBy,
+			taxonomy: tax,
+			termsExclude: attTermsExclude,
+			terms: attTerms,
+			backgroundImageSource,
+			backgroundImageFallback,
+			backgroundImageMeta,
+			imageSize,
+		} = merged;
+		const termsToRetrieve = ( attTerms || [] ).map( ( t ) => t.id );
+		const termsToExcludeIds = ( attTermsExclude || [] ).map( ( t ) => t.id );
+		setTermLoading( true );
+		axios
+			.post(
+				ptam_globals.rest_url + "ptam/v2/get_tax_term_data",
+				{
+					terms: termsToRetrieve,
+					termsExclude: termsToExcludeIds,
+					order: order,
+					orderBy: orderBy,
+					taxonomy: tax,
+					backgroundImageSource: backgroundImageSource,
+					backgroundImageFallback: backgroundImageFallback,
+					backgroundImageMeta: backgroundImageMeta,
+				},
+				{
+					headers: { "X-WP-Nonce": ptam_globals.rest_nonce },
+				}
+			)
+			.then( ( response ) => {
+				setTermsToDisplay(
+					response.data?.term_data && Object.keys( response.data ).length > 0
+						? response.data.term_data
+						: {}
+				);
+				setTermLoading( false );
+			} );
+	}, [ attributes ] );
+
 	const getTerms = useCallback( ( object = {} ) => {
 		const merged = jQuery.extend( {}, attributes, object );
 		const { taxonomy: tax, terms: attTerms, termsExclude: attTermsExclude } = merged;
@@ -84,49 +127,13 @@ function PTAM_Term_GridEdit( props ) {
 				setLoading( false );
 				setTerms( termsList );
 				setTermsExclude( termsListExclude );
-				displayTerms();
-			} );
-	}, [ attributes ] );
-
-	const displayTerms = useCallback( () => {
-		const {
-			order,
-			orderBy,
-			taxonomy: tax,
-			termsExclude: attTermsExclude,
-			terms: attTerms,
-			backgroundImageSource,
-			backgroundImageFallback,
-			backgroundImageMeta,
-			imageSize,
-		} = attributes;
-		const termsToRetrieve = ( attTerms || [] ).map( ( t ) => t.id );
-		const termsToExcludeIds = ( attTermsExclude || [] ).map( ( t ) => t.id );
-		setTermLoading( true );
-		axios
-			.post(
-				ptam_globals.rest_url + "ptam/v2/get_tax_term_data",
-				{
-					terms: termsToRetrieve,
-					termsExclude: termsToExcludeIds,
-					order: order,
-					orderBy: orderBy,
+				displayTerms( {
 					taxonomy: tax,
-					backgroundImageSource: backgroundImageSource,
-					backgroundImageFallback: backgroundImageFallback,
-					backgroundImageMeta: backgroundImageMeta,
-				},
-				{
-					headers: { "X-WP-Nonce": ptam_globals.rest_nonce },
-				}
-			)
-			.then( ( response ) => {
-				if ( Object.keys( response.data ).length > 0 ) {
-					setTermsToDisplay( response.data.term_data );
-				}
-				setTermLoading( false );
+					terms: attTerms,
+					termsExclude: attTermsExclude,
+				} );
 			} );
-	}, [ attributes ] );
+	}, [ attributes, displayTerms ] );
 	const getTermHtml = () => {
 		const termsData = termsToDisplay;
 		const htmlToReactParser = new HtmlToReactParser();
@@ -429,7 +436,11 @@ function PTAM_Term_GridEdit( props ) {
 								terms: [],
 								termsExclude: [],
 							});
-							getTerms( { taxonomy: value } );
+							getTerms( {
+								taxonomy: value,
+								terms: [],
+								termsExclude: [],
+							} );
 						}}
 					/>
 					<SelectControl
@@ -438,7 +449,7 @@ function PTAM_Term_GridEdit( props ) {
 						value={order}
 						onChange={(value) => {
 							setAttributes( { order: value } );
-							displayTerms();
+							displayTerms( { order: value } );
 						}}
 					/>
 					<SelectControl
@@ -447,7 +458,7 @@ function PTAM_Term_GridEdit( props ) {
 						value={orderBy}
 						onChange={(value) => {
 							setAttributes( { orderBy: value } );
-							displayTerms();
+							displayTerms( { orderBy: value } );
 						}}
 					/>
 					{
@@ -459,7 +470,7 @@ function PTAM_Term_GridEdit( props ) {
 									terms={terms}
 									onChange={(newTerms) => {
 										setAttributes( { terms: newTerms } );
-										displayTerms();
+										displayTerms( { terms: newTerms } );
 									}}
 									hasSelectAll={ true }
 								/>
@@ -475,8 +486,8 @@ function PTAM_Term_GridEdit( props ) {
 								className="ptam-term-exclude"
 								terms={termsExclude}
 								onChange={(newTerms) => {
-setAttributes( { termsExclude: newTerms } );
-								displayTerms();
+									setAttributes( { termsExclude: newTerms } );
+									displayTerms( { termsExclude: newTerms } );
 								}}
 								messages={termMessagesExclude}
 							/>
