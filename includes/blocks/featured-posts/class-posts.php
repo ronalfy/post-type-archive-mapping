@@ -250,8 +250,8 @@ class Posts {
 				$post->link = get_permalink( $post->ID );
 
 				$post_excerpt = get_the_excerpt();
-
-				$post->post_excerpt = wp_kses_post( wp_trim_words( $post->post_excerpt, absint( $attributes['excerptLength'] ) ) );
+				$post_excerpt = wp_strip_all_tags( strip_shortcodes( $post_excerpt ) );
+				$post_excerpt = wp_trim_words( $post_excerpt, absint( $attributes['excerptLength'] ) );
 
 				?>
 				<div class="ptam-featured-post-item">
@@ -305,7 +305,6 @@ class Posts {
 					?>
 					<?php
 					if ( $attributes['showExcerpt'] ) {
-						$post->post_excerpt = html_entity_decode( $post->post_excerpt, ENT_QUOTES, get_option( 'blog_charset' ) );
 						?>
 						<div class="ptam-featured-post-content">
 							<?php echo esc_html( $post_excerpt ); ?>
