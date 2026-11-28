@@ -3,8 +3,8 @@ Contributors: ronalfy
 Tags: map pages, archives, post type block, adopt-me, category grid
 Requires at least: 6.5
 Requires PHP: 7.2
-Tested up to: 7.1
-Stable tag: 5.7.0
+Tested up to: 7.2
+Stable tag: 5.7.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/MediaRon/post-type-archive-mapping
@@ -113,6 +113,13 @@ Yes, just post in the support forums here and I'll do my best to address your is
 5. Term archive option.
 
 == Changelog ==
+
+= 5.7.5 =
+* Released 2026-11-28
+* Compatibility: Tested with WordPress 7.2.
+* Bug fix: Term Grid include/exclude selection now refreshes the preview on the current change (no one-toggle lag).
+* Bug fix: Featured Posts excerpts strip images and other HTML so excerpts stay text-only in the editor and on the front end.
+* Enhancement: Custom Posts color settings consolidated into a single color panel.
 
 = 5.7.0 =
 * Released 2026-10-09
@@ -376,5 +383,5 @@ Yes, just post in the support forums here and I'll do my best to address your is
 
 == Upgrade Notice ==
 
-= 5.7.0 =
-Security fix for Custom Posts block style attributes.
+= 5.7.5 =
+WordPress 7.2 compatibility, Term Grid preview fix, Featured Posts excerpt cleanup, and Custom Posts color UI improvements.

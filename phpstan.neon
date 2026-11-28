@@ -10,7 +10,8 @@ parameters:
 		- post-type-archive-mapping.php
 	excludePaths:
 		analyseAndScan:
-			- build
+			- build (?)
+			- dist (?)
 			- vendor
 			- node_modules (?)
 	# UnescapedHtmlInterpolationRule and MissingDirectAccessGuardRule stay out of phpstan-baseline.neon.

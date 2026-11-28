@@ -1084,31 +1084,19 @@ function PTAM_Custom_PostsEdit( props ) {
 							initialOpen={false}
 						>
 							<PanelColorSettings
-								title={__("Background Color", "post-type-archive-mapping")}
+								title={__( "Colors", "post-type-archive-mapping" )}
 								initialOpen={true}
 								colorSettings={[
 									{
 										value: backgroundColor,
 										onChange: onChangeBackgroundColor,
 										label: __("Background Color", "post-type-archive-mapping")
-									}
-								]}
-							></PanelColorSettings>
-							<PanelColorSettings
-								title={__("Title Color", "post-type-archive-mapping")}
-								initialOpen={true}
-								colorSettings={[
+									},
 									{
 										value: titleColor,
 										onChange: onChangeTitleColor,
 										label: __("Title Color", "post-type-archive-mapping")
-									}
-								]}
-							></PanelColorSettings>
-							<PanelColorSettings
-								title={__("Custom Fields Color", "post-type-archive-mapping")}
-								initialOpen={true}
-								colorSettings={[
+									},
 									{
 										value: customFieldsColor,
 										onChange: onChangeCustomFieldsColor,
@@ -1116,38 +1104,17 @@ function PTAM_Custom_PostsEdit( props ) {
 											"Custom Fields Color",
 											"post-type-archive-mapping"
 										)
-									}
-								]}
-							></PanelColorSettings>
-							<PanelColorSettings
-								title={__("Content Color", "post-type-archive-mapping")}
-								initialOpen={true}
-								colorSettings={[
+									},
 									{
 										value: contentColor,
 										onChange: onChangeContentColor,
 										label: __("Content Color", "post-type-archive-mapping")
-									}
-								]}
-							></PanelColorSettings>
-							<PanelColorSettings
-								title={__("Link Color", "post-type-archive-mapping")}
-								initialOpen={true}
-								colorSettings={[
+									},
 									{
 										value: linkColor,
 										onChange: onChangeLinkColor,
 										label: __("Link Color", "post-type-archive-mapping")
-									}
-								]}
-							></PanelColorSettings>
-							<PanelColorSettings
-								title={__(
-									"Continue Reading Color",
-									"post-type-archive-mapping"
-								)}
-								initialOpen={true}
-								colorSettings={[
+									},
 									{
 										value: continueReadingColor,
 										onChange: onChangeContinueReadingColor,
@@ -1157,7 +1124,7 @@ function PTAM_Custom_PostsEdit( props ) {
 										)
 									}
 								]}
-							></PanelColorSettings>
+							/>
 						</PanelBody>
 						<PanelBody
 							title={__("Fonts", "post-type-archive-mapping")}

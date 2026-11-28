@@ -496,15 +496,14 @@ class Rest {
 				}
 			}
 
-			if ( empty( $post->post_excerpt ) ) {
-				$new_post->post_excerpt = wp_trim_words( apply_filters( 'the_excerpt', wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) ), 55 );
-			}
+			$excerpt = ! empty( $post->post_excerpt )
+				? $post->post_excerpt
+				: $post->post_content;
 
-			if ( ! $post->post_excerpt ) {
-				$new_post->post_excerpt = null;
-			}
-
-			$new_post->post_excerpt = wp_kses_post( $post->post_excerpt );
+			$new_post->post_excerpt = wp_trim_words(
+				wp_strip_all_tags( strip_shortcodes( $excerpt ) ),
+				55
+			);
 			$new_post->post_content = apply_filters( 'ptam_the_content', $post->post_content );
 
 			$post_to_return[] = $new_post;
