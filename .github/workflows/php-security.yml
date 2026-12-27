@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
@@ -30,15 +30,43 @@ jobs:
       - name: PHPCS
         run: composer phpcs --no-interaction
 
+  phpunit:
+    name: PHPUnit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: Start WordPress
+        run: composer wp-env start
+
+      - name: PHPUnit
+        run: composer test
+
   plugin-check:
     name: Plugin Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1.1.9
         with:
           categories: security
-          exclude-directories: vendor,node_modules
+          exclude-directories: vendor,node_modules,tests
