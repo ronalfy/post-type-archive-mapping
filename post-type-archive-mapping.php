@@ -160,6 +160,9 @@ class PostTypeArchiveMapping {
 			add_action( 'admin_init', array( $this, 'init_admin_settings' ) );
 			add_action( 'pre_get_posts', array( $this, 'maybe_override_archive' ) );
 
+			// Free the page when its term is deleted.
+			add_action( 'pre_delete_term', array( $this, 'unmap_deleted_term' ) );
+
 			// Output admin notices once when saving archive mapping.
 			add_action( 'admin_notices', array( $this, 'admin_notices' ) );
 
@@ -552,6 +555,19 @@ class PostTypeArchiveMapping {
 
 		if ( $old_page_id && $old_page_id !== $new_page_id ) {
 			$this->release_mapped_page( $old_page_id );
+		}
+	}
+
+	/**
+	 * Free the page of a term that is about to be deleted.
+	 *
+	 * @param int $term_id The term being deleted.
+	 */
+	public function unmap_deleted_term( $term_id ) {
+		$page_id = absint( get_term_meta( $term_id, '_term_archive_mapping', true ) );
+		if ( $page_id ) {
+			delete_term_meta( $term_id, '_term_archive_mapping' );
+			$this->release_mapped_page( $page_id );
 		}
 	}
 

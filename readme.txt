@@ -115,7 +115,7 @@ Yes, just post in the support forums here and I'll do my best to address your is
 == Changelog ==
 
 = 5.7.6 =
-* Bug fix: Removing or changing a term's archive mapping now frees the old page so it can be mapped again. (By nitishagar)
+* Bug fix: Changing or removing a term's archive mapping, or deleting the term, now frees the old page so it can be mapped again. (By nitishagar)
 * Bug fix: Term archives can no longer be mapped to something that isn't a page.
 
 = 5.7.5 =
@@ -388,4 +388,4 @@ Yes, just post in the support forums here and I'll do my best to address your is
 == Upgrade Notice ==
 
 = 5.7.6 =
-Fixes pages staying blocked after a term's archive mapping is removed or changed.
+Fixes pages staying blocked after a term is deleted or its archive mapping is changed.

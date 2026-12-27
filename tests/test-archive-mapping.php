@@ -156,6 +156,22 @@ class Test_Archive_Mapping extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Deleting a term frees its page, unless another term still uses it.
+	 */
+	public function test_deleting_a_term_frees_the_page() {
+		$other_term = self::factory()->category->create();
+		$this->map_term( $this->term, $this->page_a );
+		$this->map_term( $other_term, $this->page_a );
+
+		wp_delete_term( $other_term, 'category' );
+		$this->assert_page_belongs_to( $this->term, $this->page_a );
+
+		wp_delete_term( $this->term, 'category' );
+		$this->assert_page_belongs_to( 0, $this->page_a );
+		$this->assert_page_can_be_mapped_to_books( $this->page_a );
+	}
+
+	/**
 	 * Values that aren't a page are ignored.
 	 *
 	 * @dataProvider data_invalid_pages
