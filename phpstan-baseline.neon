@@ -613,18 +613,6 @@ parameters:
 			path: post-type-archive-mapping.php
 
 		-
-			message: '#^Parameter \#1 \$post_id of function delete_post_meta expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: post-type-archive-mapping.php
-
-		-
-			message: '#^Parameter \#1 \$post_id of function update_post_meta expects int, string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: post-type-archive-mapping.php
-
-		-
 			message: '#^Result of && is always false\.$#'
 			identifier: booleanAnd.alwaysFalse
 			count: 1

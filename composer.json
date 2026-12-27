@@ -10,7 +10,8 @@
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
         "phpstan/phpstan": "^2.1",
         "szepeviktor/phpstan-wordpress": "^2.0",
-        "wp-coding-standards/wpcs": "^3.1"
+        "wp-coding-standards/wpcs": "^3.1",
+        "yoast/phpunit-polyfills": "^1.1"
     },
     "autoload-dev": {
         "psr-4": {
@@ -31,6 +32,8 @@
             "@phpcs",
             "@phpstan"
         ],
+        "wp-env": "npx --yes @wordpress/env@12.4.1",
+        "test": "@composer wp-env run cli -- --env-cwd=wp-content/plugins/post-type-archive-mapping vendor/bin/phpunit",
         "plugin-check": "echo 'Plugin Check runs in CI via wordpress/plugin-check-action with the security category. Locally: wp plugin check post-type-archive-mapping --categories=security'"
     }
 }

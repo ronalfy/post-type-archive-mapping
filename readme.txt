@@ -1,10 +1,10 @@
 === Custom Query Blocks ===
-Contributors: ronalfy
+Contributors: ronalfy, nitishagar
 Tags: map pages, archives, post type block, adopt-me, category grid
 Requires at least: 6.5
 Requires PHP: 7.2
 Tested up to: 7.2
-Stable tag: 5.7.5
+Stable tag: 5.7.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://github.com/MediaRon/post-type-archive-mapping
@@ -113,6 +113,10 @@ Yes, just post in the support forums here and I'll do my best to address your is
 5. Term archive option.
 
 == Changelog ==
+
+= 5.7.6 =
+* Bug fix: Changing or removing a term's archive mapping, or deleting the term, now frees the old page so it can be mapped again. (By nitishagar)
+* Bug fix: Term archives can no longer be mapped to something that isn't a page.
 
 = 5.7.5 =
 * Released 2026-11-28
@@ -383,5 +387,5 @@ Yes, just post in the support forums here and I'll do my best to address your is
 
 == Upgrade Notice ==
 
-= 5.7.5 =
-WordPress 7.2 compatibility, Term Grid preview fix, Featured Posts excerpt cleanup, and Custom Posts color UI improvements.
+= 5.7.6 =
+Fixes pages staying blocked after a term is deleted or its archive mapping is changed.

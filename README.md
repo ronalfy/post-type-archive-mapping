@@ -1,8 +1,6 @@
 Post Type Archive Mapping
 ===================
 
-[![Build Status](https://travis-ci.org/ronalfy/post-type-archive-mapping.svg?branch=master)](https://travis-ci.org/ronalfy/post-type-archive-mapping)
-
 Map a page to the archive of your post types.
 
 Features
@@ -34,6 +32,15 @@ DEVS
 1. To edit the block, they are in ```/blocks/load.js``` and ```/blocks/edit.js```.
 2. The REST API is created and passed in ```/blocks.init.php```.
 3. The attributes and output are in ```/blocks/class-post-type-select-posts.php```.
+
+Running the tests
+---------------------
+
+You need Docker, Node and Composer.
+
+1. Run ```composer install```.
+2. Run ```composer wp-env start``` to start a local WordPress site.
+3. Run ```composer test```. This resets the local site each time.
 
 Credit
 -------------
