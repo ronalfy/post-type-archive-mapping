@@ -526,20 +526,55 @@ class PostTypeArchiveMapping {
 	}
 
 	/**
-	 * Map a saved term to a term ID.
+	 * Save the page a term archive is mapped to.
 	 *
-	 * @param int $term_id The term ID to map.
+	 * @param int $term_id The term being saved.
 	 */
 	public function save_mapped_term( $term_id ) {
-		if ( current_user_can( 'edit_term', $term_id ) ) {
-			$maybe_post_id = filter_input( INPUT_POST, 'term_post_type' );
-			if ( 'default' === $maybe_post_id ) {
-				delete_post_meta( $maybe_post_id, '_term_mapped' );
-				delete_term_meta( $term_id, '_term_archive_mapping' );
-			} elseif ( $maybe_post_id ) {
-				update_post_meta( $maybe_post_id, '_term_mapped', $term_id );
-				update_term_meta( $term_id, '_term_archive_mapping', $maybe_post_id );
-			}
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WordPress checks the nonce before it saves the term.
+		if ( ! isset( $_POST['term_post_type'] ) || ! current_user_can( 'edit_term', $term_id ) ) {
+			return;
+		}
+		$selection = sanitize_text_field( wp_unslash( $_POST['term_post_type'] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		$old_page_id = absint( get_term_meta( $term_id, '_term_archive_mapping', true ) );
+		$new_page_id = absint( $selection );
+
+		if ( 'default' === $selection ) {
+			delete_term_meta( $term_id, '_term_archive_mapping' );
+		} elseif ( $new_page_id && 'page' === get_post_type( $new_page_id ) ) {
+			update_term_meta( $term_id, '_term_archive_mapping', $new_page_id );
+			update_post_meta( $new_page_id, '_term_mapped', $term_id );
+		} else {
+			return; // Not a page, so keep the current mapping.
+		}
+
+		if ( $old_page_id && $old_page_id !== $new_page_id ) {
+			$this->release_mapped_page( $old_page_id );
+		}
+	}
+
+	/**
+	 * Free a page after a term stops using it, unless another term is still mapped to it.
+	 *
+	 * @param int $page_id The page to free.
+	 */
+	private function release_mapped_page( $page_id ) {
+		$term_ids = get_terms(
+			array(
+				'fields'     => 'ids',
+				'hide_empty' => false,
+				'number'     => 1,
+				'meta_key'   => '_term_archive_mapping',
+				'meta_value' => (string) $page_id,
+			)
+		);
+
+		if ( ! empty( $term_ids ) && is_array( $term_ids ) ) {
+			update_post_meta( $page_id, '_term_mapped', $term_ids[0] );
+		} else {
+			delete_post_meta( $page_id, '_term_mapped' );
 		}
 	}
 
